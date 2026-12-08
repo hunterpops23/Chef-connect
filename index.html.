@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chef Connect | Find Local Chefs</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #fffaf5;
+  color: #222;
+}
+header {
+  background: #171717;
+  color: white;
+  padding: 22px;
+  text-align: center;
+}
+header h1 { margin: 0 0 15px; }
+nav a {
+  color: white;
+  margin: 0 10px;
+  text-decoration: none;
+}
+.hero {
+  text-align: center;
+  padding: 85px 20px;
+  background: linear-gradient(#f8d9bb, #fff0df);
+}
+.hero h2 { font-size: 36px; }
+button {
+  background: #d35400;
+  color: white;
+  padding: 14px 25px;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+section {
+  padding: 45px 20px;
+  text-align: center;
+}
+.card {
+  background: white;
+  padding: 30px;
+  max-width: 400px;
+  margin: 20px auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px #ddd;
+}
+footer {
+  background: #171717;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Chef Connect</h1>
+<nav>
+<a href="#explore">Find a Chef</a>
+<a href="#join">Become a Chef</a>
+</nav>
+</header>
+
+<div class="hero">
+<h2>Discover Amazing Local Chefs</h2>
+<p>Great food. Talented chefs. One connection.</p>
+<p>Starting in Columbus, Ohio!</p>
+<a href="#explore"><button>Explore Chefs</button></a>
+</div>
+
+<section id="explore">
+<h2>Find Your Next Favorite Chef</h2>
+<div class="card">
+<h3>Explore Local Food</h3>
+<p>Discover talented chefs and delicious meals.</p>
+<p>Chef profiles and menus coming soon!</p>
+</div>
+</section>
+
+<section id="join">
+<h2>Are You a Chef?</h2>
+<p>Showcase your cooking and reach new customers.</p>
+<button onclick="alert('Chef registration coming soon!')">
+Become a Chef
+</button>
+</section>
+
+<footer>
+<p>Chef Connect | Columbus, Ohio</p>
+</footer>
+
+</body>
+</html>
