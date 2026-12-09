@@ -2,99 +2,228 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Chef Connect | Find Local Chefs</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: #fffaf5;
+  background: #fffaf0;
   color: #222;
 }
+
 header {
-  background: #171717;
-  color: white;
-  padding: 22px;
+  background: #111;
+  color: #d4af37;
+  padding: 24px;
   text-align: center;
 }
-header h1 { margin: 0 0 15px; }
+
+header h1 {
+  font-size: 36px;
+  margin: 0 0 18px;
+}
+
 nav a {
   color: white;
-  margin: 0 10px;
   text-decoration: none;
+  margin: 10px;
+  display: inline-block;
 }
+
 .hero {
-  text-align: center;
-  padding: 85px 20px;
-  background: linear-gradient(#f8d9bb, #fff0df);
-}
-.hero h2 { font-size: 36px; }
-button {
-  background: #d35400;
+  background: linear-gradient(
+    rgba(0,0,0,0.65),
+    rgba(0,0,0,0.65)
+  ), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600');
+  background-size: cover;
+  background-position: center;
   color: white;
-  padding: 14px 25px;
-  border: 0;
-  border-radius: 8px;
-  cursor: pointer;
+  text-align: center;
+  padding: 110px 20px;
 }
+
+.hero h2 {
+  font-size: clamp(32px, 6vw, 52px);
+  margin: 15px 0;
+}
+
+.hero p {
+  font-size: 19px;
+}
+
+button, .button {
+  background: #d4af37;
+  color: #111;
+  border: none;
+  padding: 15px 24px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+input {
+  padding: 16px;
+  width: 320px;
+  max-width: 100%;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+  margin: 10px 0;
+}
+
 section {
   padding: 45px 20px;
   text-align: center;
 }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+  max-width: 1100px;
+  margin: 30px auto;
+}
+
 .card {
   background: white;
-  padding: 30px;
-  max-width: 400px;
-  margin: 20px auto;
-  border-radius: 12px;
-  box-shadow: 0 4px 15px #ddd;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px #0002;
+  padding-bottom: 24px;
 }
+
+.card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.card p {
+  padding: 0 15px;
+}
+
+.join {
+  background: #181818;
+  color: white;
+  padding: 65px 20px;
+}
+
+.join h2 {
+  color: #d4af37;
+}
+
 footer {
-  background: #171717;
+  background: #111;
   color: white;
   text-align: center;
-  padding: 20px;
+  padding: 25px;
 }
+
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>Chef Connect</h1>
-<nav>
-<a href="#explore">Find a Chef</a>
-<a href="#join">Become a Chef</a>
-</nav>
+  <h1>CHEF CONNECT</h1>
+  <nav>
+    <a href="#explore">Find a Chef</a>
+    <a href="#join">Become a Chef</a>
+    <a href="#" onclick="alert('Login coming soon!'); return false;">Login</a>
+    <a href="#" onclick="alert('Registration coming soon!'); return false;">Sign Up</a>
+  </nav>
 </header>
 
 <div class="hero">
-<h2>Discover Amazing Local Chefs</h2>
-<p>Great food. Talented chefs. One connection.</p>
-<p>Starting in Columbus, Ohio!</p>
-<a href="#explore"><button>Explore Chefs</button></a>
+  <p>LOCAL TALENT. EXCEPTIONAL FOOD.</p>
+  <h2>Discover Your Next Favorite Chef</h2>
+  <p>Connecting food lovers with talented local chefs.</p>
+  <p>Starting in Columbus, Ohio</p>
+
+  <input id="search" type="search"
+  placeholder="Search cuisine or food..."
+  aria-label="Search cuisine or food">
+
+  <button onclick="findChefs()">Find a Chef</button>
 </div>
 
 <section id="explore">
-<h2>Find Your Next Favorite Chef</h2>
-<div class="card">
-<h3>Explore Local Food</h3>
-<p>Discover talented chefs and delicious meals.</p>
-<p>Chef profiles and menus coming soon!</p>
-</div>
+  <h2>Explore Local Chefs</h2>
+  <p>Discover different flavors in Columbus, Ohio.</p>
+  <p>Sample listings — real chefs coming soon.</p>
+
+  <div class="cards">
+
+    <article class="card">
+      <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600" alt="Fresh prepared meal">
+      <h3>Southern Comfort</h3>
+      <p>Soul food and homemade meals.</p>
+      <button onclick="alert('Sample chef profile')">View Chef</button>
+    </article>
+
+    <article class="card">
+      <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=600" alt="Italian pasta">
+      <h3>Italian Kitchen</h3>
+      <p>Fresh pasta and authentic Italian cuisine.</p>
+      <button onclick="alert('Sample chef profile')">View Chef</button>
+    </article>
+
+    <article class="card">
+      <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600" alt="Prepared gourmet dish">
+      <h3>Gourmet Experience</h3>
+      <p>Fine dining and private chef experiences.</p>
+      <button onclick="alert('Sample chef profile')">View Chef</button>
+    </article>
+
+  </div>
+
+  <p id="results" aria-live="polite"></p>
 </section>
 
-<section id="join">
-<h2>Are You a Chef?</h2>
-<p>Showcase your cooking and reach new customers.</p>
-<button onclick="alert('Chef registration coming soon!')">
-Become a Chef
-</button>
+<section class="join" id="join">
+  <h2>Are You a Chef?</h2>
+  <p>Showcase your talent. Build your brand.</p>
+  <p>Connect with customers in your city.</p>
+  <button onclick="alert('Chef registration coming soon!')">Become a Chef</button>
 </section>
 
 <footer>
-<p>Chef Connect | Columbus, Ohio</p>
+  <h3>CHEF CONNECT</h3>
+  <p>Great Food. Talented Chefs. One Connection.</p>
+  <p>Columbus, Ohio</p>
+  <p>&copy; 2026 Chef Connect</p>
 </footer>
+
+<script>
+function findChefs() {
+  const query = document.getElementById('search').value.toLowerCase().trim();
+  let count = 0;
+
+  document.querySelectorAll('.card').forEach(function(card) {
+    const match = card.textContent.toLowerCase().includes(query);
+    card.style.display = match ? '' : 'none';
+    if (match) count++;
+  });
+
+  document.getElementById('results').textContent =
+    count === 0 ? 'No matching chefs found.' : count + ' sample listings found.';
+
+  document.getElementById('explore').scrollIntoView({
+    behavior: 'smooth'
+  });
+}
+
+document.getElementById('search').addEventListener('input', findChefs);
+</script>
 
 </body>
 </html>
